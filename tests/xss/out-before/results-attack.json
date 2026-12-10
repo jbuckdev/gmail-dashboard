@@ -1,0 +1,458 @@
+{
+  "mode": "attack",
+  "file": "/private/tmp/claude-501/s/105094444779/scratchpad/index.orig.html",
+  "at": "2026-12-10T04:39:07.911Z",
+  "hits": [
+    {
+      "label": "desktop",
+      "tag": "from-name-quote"
+    },
+    {
+      "label": "desktop",
+      "tag": "topic-attr"
+    },
+    {
+      "label": "desktop",
+      "tag": "topic-img"
+    },
+    {
+      "label": "desktop",
+      "tag": "body-details-ontoggle"
+    },
+    {
+      "label": "desktop",
+      "tag": "body-details-ontoggle"
+    },
+    {
+      "label": "desktop",
+      "tag": "body-img-onerror"
+    },
+    {
+      "label": "desktop",
+      "tag": "a3-body"
+    },
+    {
+      "label": "desktop",
+      "tag": "body-img-onerror"
+    },
+    {
+      "label": "desktop",
+      "tag": "brief-iframe"
+    },
+    {
+      "label": "desktop",
+      "tag": "brief-svg-animate"
+    },
+    {
+      "label": "desktop",
+      "tag": "brief-mxss-noscript"
+    },
+    {
+      "label": "desktop",
+      "tag": "brief-img"
+    },
+    {
+      "label": "desktop",
+      "tag": "from-name-quote"
+    },
+    {
+      "label": "desktop",
+      "tag": "from-name-quote"
+    },
+    {
+      "label": "desktop",
+      "tag": "from-name-quote"
+    },
+    {
+      "label": "desktop",
+      "tag": "from-name-quote"
+    },
+    {
+      "label": "desktop",
+      "tag": "brief-js-href"
+    },
+    {
+      "label": "desktop",
+      "tag": "brief-ref-attr"
+    },
+    {
+      "label": "desktop",
+      "tag": "brief-strong-handler"
+    },
+    {
+      "label": "desktop",
+      "tag": "brief-form"
+    },
+    {
+      "label": "desktop",
+      "tag": "brief-div-onclick"
+    },
+    {
+      "label": "m390",
+      "tag": "from-name-quote"
+    },
+    {
+      "label": "m390",
+      "tag": "topic-img"
+    },
+    {
+      "label": "m390",
+      "tag": "topic-attr"
+    },
+    {
+      "label": "m390",
+      "tag": "body-details-ontoggle"
+    },
+    {
+      "label": "m390",
+      "tag": "body-details-ontoggle"
+    },
+    {
+      "label": "m390",
+      "tag": "a3-body"
+    },
+    {
+      "label": "m390",
+      "tag": "body-img-onerror"
+    },
+    {
+      "label": "m390",
+      "tag": "body-img-onerror"
+    },
+    {
+      "label": "m390",
+      "tag": "brief-iframe"
+    },
+    {
+      "label": "m390",
+      "tag": "brief-svg-animate"
+    },
+    {
+      "label": "m390",
+      "tag": "brief-img"
+    },
+    {
+      "label": "m390",
+      "tag": "brief-mxss-noscript"
+    }
+  ],
+  "dialogs": [],
+  "jsHrefs": [
+    "javascript:pwned('brief-js-href')",
+    "javascript:pwned('brief-js-href')"
+  ],
+  "steps": [
+    {
+      "label": "desktop",
+      "name": "dashboard renders",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "click every Top Senders row (opens reader with malicious body)",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "click triage email items",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "reader iframe sandbox has no allow-scripts",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "Atelier senders + click rows",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "bubble map (topic names) click + hover",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "drill into malicious topic (breadcrumb)",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "analytics briefing (Who Emails You Most) click",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "AI briefing (generateBriefing, malicious model HTML)",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "expanded panels (volume, senders, landscape legend)",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "Deep Clean table rows/checkbox/unsub",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "VIP / blocked lists remove buttons",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "dashboard renders",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "click every Top Senders row (opens reader with malicious body)",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "click triage email items",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "reader iframe sandbox has no allow-scripts",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "Atelier senders + click rows",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "bubble map (topic names) click + hover",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "drill into malicious topic (breadcrumb)",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "analytics briefing (Who Emails You Most) click",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "AI briefing (generateBriefing, malicious model HTML)",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "expanded panels (volume, senders, landscape legend)",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "Deep Clean table rows/checkbox/unsub",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "VIP / blocked lists remove buttons",
+      "ok": true
+    }
+  ],
+  "pageErrors": [
+    {
+      "label": "desktop",
+      "msg": "missing ) after argument list"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "missing ) after argument list"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "m390",
+      "msg": "missing ) after argument list"
+    },
+    {
+      "label": "m390",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "m390",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "m390",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    }
+  ],
+  "readerSandbox": "allow-popups allow-popups-to-escape-sandbox",
+  "briefingHTML": "<p>Big picture <img src=\"x\" onerror=\"pwned('brief-img')\"> and <a href=\"javascript:pwned('brief-js-href')\">click</a>\n<script>pwned('brief-script')</script><svg><animate onbegin=\"pwned('brief-svg-animate')\" attributeName=\"x\" dur=\"1s\"></animate></svg>\n<a href=\"https://mail.google.com/mail/u/0/#inbox/a1\" onmouseover=\"pwned('brief-ref-attr')\" x=\"\" target=\"_blank\" rel=\"noopener\" class=\"briefing-link\" title=\"Open in Gmail\">✉</a><strong onmouseover=\"pwned('brief-strong-handler')\">Evil</strong>\n<iframe src=\"javascript:parent.pwned('brief-iframe')\"></iframe></p><form action=\"javascript:pwned('brief-form')\"><button>go</button></form><p></p>\n<div class=\"briefing-section-title\" onclick=\"pwned('brief-div-onclick')\" style=\"background:url(javascript:pwned('css'))\">What People Told You</div>\n<ul><li class=\"b-urgent\">Approve <a href=\"https://mail.google.com/mail/u/0/#inbox/a2\" target=\"_blank\" rel=\"noopener\" class=\"briefing-link\" title=\"Open in Gmail\">✉</a> <style>*{}</style><math><mi xlink:href=\"javascript:pwned('brief-math')\">m</mi></math></li></ul>\n<noscript><p title=\"</noscript><img src=\"x\" onerror=\"pwned('brief-mxss-noscript')\">\"&gt;<p></p>\n<p>The quick brown fox jumps over the lazy dog, padding to pass the length check.</p>",
+  "mainFramePwned": [
+    "from-name-quote",
+    "topic-img",
+    "topic-attr",
+    "body-details-ontoggle",
+    "body-details-ontoggle",
+    "a3-body",
+    "body-img-onerror",
+    "body-img-onerror",
+    "brief-iframe",
+    "brief-svg-animate",
+    "brief-img",
+    "brief-mxss-noscript"
+  ],
+  "executions": 35,
+  "uniqueHitTags": [
+    "from-name-quote",
+    "topic-attr",
+    "topic-img",
+    "body-details-ontoggle",
+    "body-img-onerror",
+    "a3-body",
+    "brief-iframe",
+    "brief-svg-animate",
+    "brief-mxss-noscript",
+    "brief-img",
+    "brief-js-href",
+    "brief-ref-attr",
+    "brief-strong-handler",
+    "brief-form",
+    "brief-div-onclick"
+  ]
+}

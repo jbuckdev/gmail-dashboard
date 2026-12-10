@@ -1,0 +1,58 @@
+{
+  "mode": "benign",
+  "file": "/Users/computa/Projects/GmailDashboard/.worktrees/xss-fix/index.html",
+  "at": "2026-12-10T04:41:53.793Z",
+  "hits": [],
+  "dialogs": [],
+  "jsHrefs": [],
+  "steps": [
+    {
+      "label": "desktop",
+      "name": "dashboard renders",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "benign AI briefing renders formatted",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "functional: sender row click opens reader with that email",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "functional: Deep Clean row click toggles selection",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "dashboard renders",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "benign AI briefing renders formatted",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "functional: sender row click opens reader with that email",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "functional: Deep Clean row click toggles selection",
+      "ok": true
+    }
+  ],
+  "pageErrors": [],
+  "briefingHTML": "<p>Quiet week overall. <a href=\"https://mail.google.com/mail/u/0/#inbox/b1\" target=\"_blank\" rel=\"noopener\" class=\"briefing-link\" title=\"Open in Gmail\">✉</a><strong>Dana Whitfield</strong> needs your sign-off on the cutover window, and <a href=\"https://mail.google.com/mail/u/0/#inbox/b4\" target=\"_blank\" rel=\"noopener\" class=\"briefing-link\" title=\"Open in Gmail\">✉</a><strong>Priya</strong> sent the DataCore renewal for review.</p><div class=\"briefing-section-title\">Action Items</div><ul><li class=\"b-urgent\">Approve the cutover window</li></ul>",
+  "readerCheck": {
+    "subj": "Q4 data migration timeline",
+    "hint": "Most recent email from Dana Whitfield."
+  },
+  "executions": 0,
+  "uniqueHitTags": []
+}

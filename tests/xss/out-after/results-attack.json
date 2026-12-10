@@ -1,0 +1,305 @@
+{
+  "mode": "attack",
+  "file": "/Users/computa/Projects/GmailDashboard/.worktrees/xss-fix/index.html",
+  "at": "2026-12-10T04:40:23.821Z",
+  "hits": [],
+  "dialogs": [],
+  "jsHrefs": [],
+  "steps": [
+    {
+      "label": "desktop",
+      "name": "dashboard renders",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "click every Top Senders row (opens reader with malicious body)",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "click triage email items",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "reader iframe sandbox has no allow-scripts",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "Atelier senders + click rows",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "bubble map (topic names) click + hover",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "drill into malicious topic (breadcrumb)",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "analytics briefing (Who Emails You Most) click",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "AI briefing (generateBriefing, malicious model HTML)",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "expanded panels (volume, senders, landscape legend)",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "Deep Clean table rows/checkbox/unsub",
+      "ok": true
+    },
+    {
+      "label": "desktop",
+      "name": "VIP / blocked lists remove buttons",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "dashboard renders",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "click every Top Senders row (opens reader with malicious body)",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "click triage email items",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "reader iframe sandbox has no allow-scripts",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "Atelier senders + click rows",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "bubble map (topic names) click + hover",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "drill into malicious topic (breadcrumb)",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "analytics briefing (Who Emails You Most) click",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "AI briefing (generateBriefing, malicious model HTML)",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "expanded panels (volume, senders, landscape legend)",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "Deep Clean table rows/checkbox/unsub",
+      "ok": true
+    },
+    {
+      "label": "m390",
+      "name": "VIP / blocked lists remove buttons",
+      "ok": true
+    }
+  ],
+  "pageErrors": [
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "desktop",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    },
+    {
+      "label": "m390",
+      "msg": "Cannot read properties of null (reading 'classList')"
+    }
+  ],
+  "readerSandbox": "allow-popups allow-popups-to-escape-sandbox",
+  "briefingHTML": "<p>Big picture  and click\n\n<a href=\"https://mail.google.com/mail/u/0/#inbox/a1%22%20onmouseover%3D%22pwned('brief-ref-attr')%22%20x%3D%22\" target=\"_blank\" rel=\"noopener\" class=\"briefing-link\" title=\"Open in Gmail\">✉</a><strong>Evil</strong>\n</p>go<p></p>\n<div class=\"briefing-section-title\">What People Told You</div>\n<ul><li class=\"b-urgent\">Approve <a href=\"https://mail.google.com/mail/u/0/#inbox/a2\" target=\"_blank\" rel=\"noopener\" class=\"briefing-link\" title=\"Open in Gmail\">✉</a> m</li></ul>\n\n<p>The quick brown fox jumps over the lazy dog, padding to pass the length check.</p>",
+  "mainFramePwned": [],
+  "executions": 0,
+  "uniqueHitTags": []
+}

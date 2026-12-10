@@ -2,6 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <!-- CSP: limits where page code can send data (connect-src) and blocks
+       plugins, <base> hijacks and foreign scripts. 'unsafe-inline' stays
+       because the app uses inline handlers; output escaping is the primary
+       XSS defense. img/font/style stay open because email bodies render in a
+       sandboxed srcdoc iframe that inherits this policy. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://accounts.google.com https://apis.google.com; style-src 'self' 'unsafe-inline' https:; font-src https: data:; img-src https: http: data: blob:; media-src https: data: blob:; connect-src 'self' https://gmail.googleapis.com https://www.googleapis.com https://oauth2.googleapis.com https://accounts.google.com https://api.anthropic.com http://127.0.0.1:4851; frame-src https://accounts.google.com https://content.googleapis.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' https://accounts.google.com">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Inbox Intelligence</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#9993;</text></svg>">
@@ -6409,7 +6415,7 @@
     // (Apple's iCloud Mail web UI doesn't deep-link to message UIDs).
     function messageURL(id) {
       if (isIcloud()) return 'https://www.icloud.com/mail/';
-      return `https://mail.google.com/mail/u/0/#inbox/${id}`;
+      return `https://mail.google.com/mail/u/0/#inbox/${encodeURIComponent(id)}`;
     }
 
     // Parse a raw RFC 2369 List-Unsubscribe header into the best clickable URL.
@@ -7082,7 +7088,7 @@ ${emailList}` }]
         const pct = ((s.count / max) * 100).toFixed(1);
         const rankStr = String(i + 1).padStart(2, '0');
         return `
-          <div class="ops-sender-item" onclick="openEmailReader('${esc(s.latestId)}', 'Most recent email from ${esc(s.name)}.')">
+          <div class="ops-sender-item" onclick="openEmailReader(${jsq(s.latestId)}, ${jsq('Most recent email from ' + s.name + '.')})">
             <div class="ops-sender-rank">${rankStr}</div>
             <div class="ops-sender-info">
               <div class="ops-sender-name">${esc(s.name)}</div>
@@ -7124,7 +7130,7 @@ ${emailList}` }]
       const emailsHtml = emails.map(email => {
         const action = showActions && email.actionItem ? `<div class="email-action">${esc(email.actionItem)}</div>` : '';
         const summary = email.summary ? `<div class="email-summary">${esc(email.summary)}</div>` : '';
-        return `<div class="email-item" onclick="openEmailReader('${esc(email.id)}')" role="button" tabindex="0">
+        return `<div class="email-item" onclick="openEmailReader(${jsq(email.id)})" role="button" tabindex="0">
           <div class="email-top"><span class="email-sender">${esc(email.fromName)}</span><span class="email-date">${fmtDate(email.date)}</span></div>
           <div class="email-subject">${esc(email.subject)}</div>
           ${summary}${action}
@@ -7937,13 +7943,13 @@ ${emailList}` }]
         const bgColor = color.startsWith('var(') ? color.replace(')', '-dim)') : color + '20';
         const glowColor = color.startsWith('var(') ? '' : '--bubble-glow:' + color + '40;';
         const clickAttr = clickType === 'topic'
-          ? `onclick="drillDown('topic','${esc(b.name)}')" onmouseenter="highlightConns('${esc(b.name)}')" onmouseleave="clearConns()"`
-          : `onclick="drillDown('subtopic','${esc(b.name)}')"`;
+          ? `onclick="drillDown('topic',${jsq(b.name)})" onmouseenter="highlightConns(${jsq(b.name)})" onmouseleave="clearConns()"`
+          : `onclick="drillDown('subtopic',${jsq(b.name)})"`;
         return `<div class="bubble-wrap" data-topic="${esc(b.name)}" data-subtopic="${esc(b.name)}" style="left:${b.x}px;top:${b.y}px;width:${b.size}px;${glowColor}" ${clickAttr}>
           <div class="bubble-circle" style="width:${b.size}px;height:${b.size}px;background:${bgColor};color:${color};border-color:${color}">
             ${b.count}
           </div>
-          <div class="bubble-label">${b.name}</div>
+          <div class="bubble-label">${esc(b.name)}</div>
         </div>`;
       }).join('');
 
@@ -8162,7 +8168,7 @@ ${emailList}` }]
           const pct = (s.count / max * 100).toFixed(1);
           const inboxPct = (s.count / total * 100).toFixed(1);
           return `
-            <div class="sender-row" data-sender-email="${esc(s.email)}" onclick="openEmailReader('${esc(s.latestId)}', 'Most recent email from ${esc(s.name)}.')">
+            <div class="sender-row" data-sender-email="${esc(s.email)}" onclick="openEmailReader(${jsq(s.latestId)}, ${jsq('Most recent email from ' + s.name + '.')})">
               <div style="min-width:0">
                 <div class="sender-name">${esc(s.name)}</div>
                 <div class="sender-email">${esc(s.email)}</div>
@@ -8564,11 +8570,11 @@ ${emailList}` }]
         const pct = Math.max(2, ((s.count || 0) / maxCount) * 100).toFixed(1);
         const rankStr = String(i + 1).padStart(2, '0');
         const unsub = s.hasUnsub
-          ? `<button class="clean-row-unsub" onclick="event.stopPropagation(); openUnsubForSender('${esc(s.email)}')" title="Has List-Unsubscribe link">Unsub ↗</button>`
+          ? `<button class="clean-row-unsub" onclick="event.stopPropagation(); openUnsubForSender(${jsq(s.email)})" title="Has List-Unsubscribe link">Unsub ↗</button>`
           : '';
-        return `<div class="clean-sender-row ${sel ? 'selected' : ''}" data-sender-email="${esc(s.email)}" onclick="toggleSelectDeepCleanSender('${esc(s.email)}', !this.classList.contains('selected'))">
+        return `<div class="clean-sender-row ${sel ? 'selected' : ''}" data-sender-email="${esc(s.email)}" onclick="toggleSelectDeepCleanSender(${jsq(s.email)}, !this.classList.contains('selected'))">
           <label class="clean-row-checkbox" onclick="event.stopPropagation()">
-            <input type="checkbox" ${sel ? 'checked' : ''} onchange="toggleSelectDeepCleanSender('${esc(s.email)}', this.checked)">
+            <input type="checkbox" ${sel ? 'checked' : ''} onchange="toggleSelectDeepCleanSender(${jsq(s.email)}, this.checked)">
           </label>
           <div class="clean-row-rank">${rankStr}</div>
           <div class="clean-row-info">
@@ -8751,7 +8757,7 @@ ${emailList}` }]
             <div class="vol-bar" style="height:${readH}px;background:var(--accent-blue);--bar-glow:rgba(96,165,250,0.3)"></div>
             <div class="vol-bar" style="height:${replyH}px;background:var(--accent-coral);--bar-glow:rgba(248,113,113,0.3)"></div>
           </div>
-          <div class="vol-label">${d.label}</div>
+          <div class="vol-label">${esc(d.label)}</div>
         </div>`;
       }).join('');
     }
@@ -8911,8 +8917,7 @@ ${emailList}` }]
       html += `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px">`;
       for (const [name, count] of topSenders) {
         const pct = Math.round((count / total) * 100);
-        const escapedName = esc(name).replace(/'/g, '&#39;');
-        html += `<div onclick="openSenderEmails('${escapedName}')" style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bg-card);border-radius:var(--radius-sm);cursor:pointer;transition:all 0.15s ease;border:1px solid transparent" onmouseover="this.style.borderColor='var(--border-active)'" onmouseout="this.style.borderColor='transparent'">
+        html += `<div onclick="openSenderEmails(${jsq(name)})" style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bg-card);border-radius:var(--radius-sm);cursor:pointer;transition:all 0.15s ease;border:1px solid transparent" onmouseover="this.style.borderColor='var(--border-active)'" onmouseout="this.style.borderColor='transparent'">
           <span style="font-size:0.88em;font-weight:500;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(name)}</span>
           <span style="font-size:0.82em;font-family:var(--font-mono);color:var(--text-muted);flex-shrink:0">${count} <span style="font-size:0.8em">(${pct}%)</span></span>
         </div>`;
@@ -9191,20 +9196,21 @@ Write ${currentTimeRange >= 7 ? '300-500' : '200-400'} words. Sound like a real 
           throw new Error('empty-response');
         }
 
-        // Convert [REF:id] tags into clickable Gmail links
-        html = html.replace(/\[REF:([^\]]+)\]/g, (match, id) => {
-          const url = messageURL(id);
-          return `<a href="${url}" target="_blank" rel="noopener" class="briefing-link" title="Open in Gmail">&#9993;</a>`;
-        });
+        // The model's output is untrusted (emails can carry prompt
+        // injections). Rebuild it through a strict allowlist: only plain
+        // formatting tags and known classes survive; [REF:id] tags become
+        // links built in code, never from model-written markup.
+        const safeBriefing = sanitizeBriefingHTML(html);
 
         // If most body fetches failed, add a note
+        const parts = [];
         if (mostFetchesFailed) {
-          html = `<div style="background:var(--bg-card);border-radius:var(--radius-md);padding:12px 16px;margin-bottom:14px">
-            <p style="color:var(--text-muted);font-size:0.82em">Some emails could not be fully read, so this summary is based on subject lines and previews. Reload for a more detailed briefing.</p>
-          </div>` + html;
+          const note = document.createElement('div');
+          note.style.cssText = 'background:var(--bg-card);border-radius:var(--radius-md);padding:12px 16px;margin-bottom:14px';
+          note.innerHTML = '<p style="color:var(--text-muted);font-size:0.82em">Some emails could not be fully read, so this summary is based on subject lines and previews. Reload for a more detailed briefing.</p>';
+          parts.push(note);
         }
-
-        aiSlot.innerHTML = html;
+        aiSlot.replaceChildren(...parts, safeBriefing);
       } catch (err) {
         console.error('Briefing error:', err);
         const errMsg = (err.message || '').toLowerCase();
@@ -9246,7 +9252,7 @@ Write ${currentTimeRange >= 7 ? '300-500' : '200-400'} words. Sound like a real 
           userCanFix = false;
         } else {
           title = 'Written briefing unavailable';
-          explanation = 'Error: ' + (err.message || 'unknown') + '. Try reloading. If this persists, open browser console (Cmd+Option+J) and share the red error.';
+          explanation = 'Error: ' + esc(err.message || 'unknown') + '. Try reloading. If this persists, open browser console (Cmd+Option+J) and share the red error.';
           userCanFix = false;
         }
 
@@ -9271,7 +9277,7 @@ Write ${currentTimeRange >= 7 ? '300-500' : '200-400'} words. Sound like a real 
         };
 
         const reportBtn = userCanFix ? '' : `<div style="margin-top:12px">
-          <button onclick="sendErrorReport(this)" data-diagnostic='${JSON.stringify(diagnostic).replace(/'/g, "&#39;")}' style="background:var(--bg-elevated);border:1px solid var(--border);color:var(--accent-blue);padding:10px 18px;border-radius:var(--radius-sm);font-size:0.85em;cursor:pointer;min-height:40px">Send Report</button>
+          <button onclick="sendErrorReport(this)" data-diagnostic="${esc(JSON.stringify(diagnostic))}" style="background:var(--bg-elevated);border:1px solid var(--border);color:var(--accent-blue);padding:10px 18px;border-radius:var(--radius-sm);font-size:0.85em;cursor:pointer;min-height:40px">Send Report</button>
         </div>`;
 
         aiSlot.innerHTML = `<div style="background:var(--bg-card);border:1px solid var(--accent-amber-border);border-radius:var(--radius-md);padding:16px 20px">
@@ -9280,6 +9286,51 @@ Write ${currentTimeRange >= 7 ? '300-500' : '200-400'} words. Sound like a real 
           ${reportBtn}
         </div>`;
       }
+    }
+
+    // Strict allowlist sanitizer for AI-written briefing HTML. Parses inertly
+    // (DOMParser runs nothing), then rebuilds a fresh DOM: allowed tags are
+    // re-created with no attributes except allowlisted classes; any other
+    // element is unwrapped to its text; script/style-like content is dropped.
+    const BRIEF_TAGS = new Set(['P','DIV','UL','OL','LI','STRONG','B','EM','I','BR','SPAN','H3','H4']);
+    const BRIEF_CLASSES = new Set(['briefing-section-title','b-urgent','b-info','b-fyi','b-stat']);
+    const BRIEF_DROP = new Set(['SCRIPT','STYLE','TEMPLATE','NOSCRIPT','TITLE','IFRAME','OBJECT','EMBED','TEXTAREA','XMP','NOEMBED','NOFRAMES']);
+    function sanitizeBriefingHTML(html) {
+      const src = new DOMParser().parseFromString(String(html || ''), 'text/html').body;
+      const out = document.createDocumentFragment();
+      const appendText = (to, text) => {
+        const re = /\[REF:([^\]]+)\]/g;
+        let last = 0, m;
+        while ((m = re.exec(text))) {
+          if (m.index > last) to.appendChild(document.createTextNode(text.slice(last, m.index)));
+          const a = document.createElement('a');
+          a.href = messageURL(m[1].trim());
+          a.target = '_blank';
+          a.rel = 'noopener';
+          a.className = 'briefing-link';
+          a.title = 'Open in Gmail';
+          a.textContent = '\u2709';
+          to.appendChild(a);
+          last = re.lastIndex;
+        }
+        if (last < text.length) to.appendChild(document.createTextNode(text.slice(last)));
+      };
+      const walk = (from, to) => {
+        for (const n of Array.from(from.childNodes)) {
+          if (n.nodeType === Node.TEXT_NODE) { appendText(to, n.nodeValue); continue; }
+          if (n.nodeType !== Node.ELEMENT_NODE) continue;
+          const tag = n.tagName.toUpperCase();
+          if (BRIEF_DROP.has(tag)) continue;
+          if (!BRIEF_TAGS.has(tag)) { walk(n, to); continue; }
+          const el = document.createElement(tag.toLowerCase());
+          const cls = (n.getAttribute('class') || '').split(/\s+/).filter(c => BRIEF_CLASSES.has(c));
+          if (cls.length) el.className = cls.join(' ');
+          to.appendChild(el);
+          walk(n, el);
+        }
+      };
+      walk(src, out);
+      return out;
     }
 
     function renderTemplateBriefing(emails) {
@@ -9500,7 +9551,7 @@ Write ${currentTimeRange >= 7 ? '300-500' : '200-400'} words. Sound like a real 
       document.getElementById('bubble-breadcrumb').innerHTML =
         `<button class="crumb-btn" onclick="drillReset()">All</button>
          <span class="crumb-sep">&#9656;</span>
-         <button class="crumb-btn" onclick="drillIntoTopic('${esc(topicName)}')">${esc(topicName)}</button>
+         <button class="crumb-btn" onclick="drillIntoTopic(${jsq(topicName)})">${esc(topicName)}</button>
          <span class="crumb-sep">&#9656;</span>
          <span class="crumb-current">${esc(subName)}</span>`;
 
@@ -9799,7 +9850,7 @@ Write ${currentTimeRange >= 7 ? '300-500' : '200-400'} words. Sound like a real 
             const url = messageURL(e.id);
             const initials = (e.fromName || '?').charAt(0).toUpperCase();
             return '<a href="' + url + '" target="_blank" rel="noopener" class="expanded-action-card">' +
-              '<div class="expanded-action-avatar">' + initials + '</div>' +
+              '<div class="expanded-action-avatar">' + esc(initials) + '</div>' +
               '<div class="expanded-action-info">' +
               '<div class="expanded-action-who">' + esc(e.fromName) + '</div>' +
               '<div class="expanded-action-subject">' + esc(e.subject) + '</div>' +
@@ -9824,7 +9875,7 @@ Write ${currentTimeRange >= 7 ? '300-500' : '200-400'} words. Sound like a real 
           const pct = (info.count / max * 100).toFixed(0);
           const col = avatarColors[i % avatarColors.length];
           return '<div class="expanded-sender-card" data-email="' + esc(email) + '" data-name="' + esc(info.name) + '" onclick="openSenderEmails(this.dataset.name, this.dataset.email)">' +
-            '<div class="expanded-sender-avatar" style="background:' + col + '20;color:' + col + '">' + initials + '</div>' +
+            '<div class="expanded-sender-avatar" style="background:' + col + '20;color:' + col + '">' + esc(initials) + '</div>' +
             '<div class="expanded-sender-info">' +
             '<div class="expanded-sender-name">' + esc(info.name) + '</div>' +
             '<div class="expanded-sender-email">' + esc(email) + '</div>' +
@@ -9854,7 +9905,7 @@ Write ${currentTimeRange >= 7 ? '300-500' : '200-400'} words. Sound like a real 
             const readH = d.read / maxTotal * maxH;
             const fyiH = d.fyi / maxTotal * maxH;
             const skipH = d.skip / maxTotal * maxH;
-            return '<div class="expanded-vol-group" onclick="openDayEmails(\'' + date + '\',\'' + esc(d.label) + '\')">' +
+            return '<div class="expanded-vol-group" onclick="openDayEmails(' + jsq(date) + ',' + jsq(d.label) + ')">' +
               '<div class="expanded-vol-count">' + d.total + '</div>' +
               '<div class="expanded-vol-stack" style="height:' + maxH + 'px">' +
               '<div class="expanded-vol-bar" style="height:' + skipH + 'px;background:var(--accent-slate)"></div>' +
@@ -9862,7 +9913,7 @@ Write ${currentTimeRange >= 7 ? '300-500' : '200-400'} words. Sound like a real 
               '<div class="expanded-vol-bar" style="height:' + readH + 'px;background:var(--accent-blue)"></div>' +
               '<div class="expanded-vol-bar" style="height:' + replyH + 'px;background:var(--accent-coral);border-radius:6px 6px 0 0"></div>' +
               '</div>' +
-              '<div class="expanded-vol-label">' + d.label + '</div>' +
+              '<div class="expanded-vol-label">' + esc(d.label) + '</div>' +
               '</div>';
           }).join('') +
           '</div>' +
@@ -10601,12 +10652,12 @@ Browser: ${diagnostic.browser}
 
     function renderVipList() {
       document.getElementById('vip-list').innerHTML = getVipSenders().map(s =>
-        `<li>${esc(s)} <button class="pref-remove" onclick="removeVipSender('${esc(s)}')">&times;</button></li>`
+        `<li>${esc(s)} <button class="pref-remove" onclick="removeVipSender(${jsq(s)})">&times;</button></li>`
       ).join('');
     }
     function renderBlockList() {
       document.getElementById('block-list').innerHTML = getBlockedSenders().map(s =>
-        `<li>${esc(s)} <button class="pref-remove" onclick="removeBlockedSender('${esc(s)}')">&times;</button></li>`
+        `<li>${esc(s)} <button class="pref-remove" onclick="removeBlockedSender(${jsq(s)})">&times;</button></li>`
       ).join('');
     }
 
@@ -10708,8 +10759,16 @@ Browser: ${diagnostic.browser}
       return date.toLocaleDateString([], {month:'short', day:'numeric'});
     }
 
+    // Escape for HTML text AND attribute values (quotes included).
     function esc(str) {
-      const d = document.createElement('div'); d.textContent = str; return d.innerHTML;
+      return String(str ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    // A JS string literal that is safe inside a double-quoted inline handler
+    // attribute: onclick="fn(${jsq(x)})". JSON.stringify escapes for JS,
+    // esc() escapes for the HTML attribute (the browser decodes it first).
+    function jsq(str) {
+      return esc(JSON.stringify(String(str ?? '')));
     }
 
     // Strip control characters that cause Claude API 400 errors
@@ -10860,9 +10919,10 @@ Browser: ${diagnostic.browser}
       // HTML fallback — strip tags
       if (payload.mimeType === 'text/html' && payload.body && payload.body.data) {
         const html = decodeBase64Url(payload.body.data);
-        const tmp = document.createElement('div');
-        tmp.innerHTML = html;
-        return sanitizeForApi(tmp.textContent || tmp.innerText || '');
+        // DOMParser builds an inert document: no scripts run, no images or
+        // event handlers fire. Never parse email HTML via innerHTML on a live node.
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        return sanitizeForApi((doc.body && doc.body.textContent) || '');
       }
 
       // Multipart — recurse into parts, prefer text/plain
@@ -11373,7 +11433,7 @@ Browser: ${diagnostic.browser}
       const legend = document.getElementById('landscape-legend');
       if (legend) {
         legend.innerHTML = topics.map(t =>
-          '<div class="landscape-legend-item" data-topic="' + t.name + '"><div class="landscape-legend-dot" style="background:' + t.color + '"></div>' + t.name + '</div>'
+          '<div class="landscape-legend-item" data-topic="' + esc(t.name) + '"><div class="landscape-legend-dot" style="background:' + esc(t.color) + '"></div>' + esc(t.name) + '</div>'
         ).join('');
         legend.querySelectorAll('.landscape-legend-item').forEach(pill => {
           pill.addEventListener('click', function() {
